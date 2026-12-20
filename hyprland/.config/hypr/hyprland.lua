@@ -43,7 +43,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("uwsm app -- hyprpaper")
     hl.exec_cmd("uwsm app -- hyprsunset")
     hl.exec_cmd("uwsm app -- hypridle")
-    hl.exec_cmd("uwsm app -- wl-paste --watch cliphist store")
+    hl.exec_cmd("uwsm app -- wl-paste --watch cliphist store -max-items 20")
 end)
 
 -----------------------
@@ -389,6 +389,16 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 --     suppress_event = "maximize",
 -- })
 -- suppressMaximizeRule:set_enabled(false)
+hl.window_rule({
+    name   = "keepassxc-unlock",
+    match  = {
+        class = [[^(org\.keepassxc\.KeePassXC)$]],
+        title = [[^(Unlock Database.*|KeePassXC -  Access Request)$]],
+    },
+    float  = true,
+    center = true,
+    size   = "600 300",
+})
 
 hl.window_rule({
     -- Fix some dragging issues with XWayland
